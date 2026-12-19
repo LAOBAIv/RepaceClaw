@@ -1,0 +1,829 @@
+/* ==========================================================================
+   PC 功能页（工作台 / 定时任务 / 插件·技能 / 文件管理）
+   2026-12-19 视觉优化：统一页头与内容容器、卡片圆角/间距/行高、主次按钮、
+   表单与空态、窄窗口折行；沿用现有全局颜色/字体 token，不引入新配色体系。
+   ========================================================================== */
+
+.fh {
+  flex: 1 1 auto;
+  min-height: 0;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  background: var(--bg);
+  color: var(--text);
+}
+
+/* ---------- 页头：标题 + 说明 + 主操作（与内容同宽对齐） ---------- */
+.fh-top {
+  flex: 0 0 auto;
+  padding: 0 24px;
+  min-height: 72px;
+  background: var(--surface);
+  border-bottom: 1px solid var(--line);
+  display: flex;
+  align-items: center;
+}
+.fh-top-inner {
+  width: 100%;
+  max-width: 1160px;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  min-width: 0;
+}
+.fh-heading {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+.fh-title {
+  margin: 0;
+  font-size: 19px;
+  line-height: 26px;
+  font-weight: 600;
+  letter-spacing: -0.2px;
+  color: var(--text);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.fh-sub {
+  margin: 0;
+  font-size: 12.5px;
+  line-height: 18px;
+  color: var(--text2);
+  overflow-wrap: anywhere;
+}
+.fh-top-actions {
+  flex: 0 0 auto;
+  min-height: 32px;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.fh-top-note {
+  font-size: 12px;
+  line-height: 18px;
+  color: var(--text2);
+  white-space: nowrap;
+}
+
+/* ---------- 内容滚动区 ---------- */
+.fh-body {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow-y: auto;
+  overflow-x: hidden;
+  padding: 20px 24px 36px;
+}
+.fh-panel {
+  width: 100%;
+  max-width: 1160px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+/* ---------- 按钮 ---------- */
+.fh-btn {
+  flex: 0 0 auto;
+  height: 32px;
+  padding: 0 12px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--surface);
+  color: var(--text);
+  font: inherit;
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 30px;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background-color 120ms ease, border-color 120ms ease, opacity 120ms ease;
+}
+.fh-btn:hover {
+  background: var(--sunken);
+  border-color: var(--ring);
+}
+.fh-btn:focus-visible {
+  outline: 2px solid var(--ring);
+  outline-offset: 2px;
+}
+.fh-btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+.fh-btn.primary {
+  background: var(--text);
+  border-color: var(--text);
+  color: var(--surface);
+}
+.fh-btn.primary:hover {
+  background: var(--text);
+  border-color: var(--text);
+  opacity: 0.86;
+}
+.fh-btn.danger {
+  color: var(--danger);
+  border-color: var(--line);
+}
+.fh-btn.danger:hover {
+  color: var(--danger);
+  border-color: var(--danger);
+  background: var(--surface);
+}
+.fh-actions {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  flex-wrap: wrap;
+  gap: 8px;
+  flex: 0 0 auto;
+}
+.fh-actions .fh-btn {
+  height: 30px;
+  padding: 0 10px;
+  font-size: 12.5px;
+  line-height: 28px;
+}
+.fh-linkbtn {
+  display: inline-flex;
+  align-items: center;
+  height: 24px;
+  padding: 0 10px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--surface);
+  color: var(--text);
+  font: inherit;
+  font-size: 12px;
+  line-height: 22px;
+  cursor: pointer;
+  white-space: nowrap;
+}
+.fh-linkbtn:hover {
+  border-color: var(--ring);
+  background: var(--sunken);
+}
+.fh-linkbtn:focus-visible {
+  outline: 2px solid var(--ring);
+  outline-offset: 2px;
+}
+
+/* ---------- 工作台统计卡 ---------- */
+.fh-stats {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+  gap: 12px;
+}
+.fh-stat {
+  min-width: 0;
+  padding: 14px 16px;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  background: var(--surface);
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+.fh-stat-k {
+  font-size: 12.5px;
+  line-height: 18px;
+  color: var(--text2);
+}
+.fh-stat-v {
+  font-size: 24px;
+  line-height: 32px;
+  font-weight: 600;
+  letter-spacing: -0.2px;
+  color: var(--text);
+  overflow-wrap: anywhere;
+}
+.fh-stat-sub {
+  font-size: 12px;
+  line-height: 18px;
+  font-weight: 400;
+  color: var(--text2);
+}
+.fh-stat-err,
+.fh-danger-text {
+  color: var(--danger);
+}
+
+/* ---------- 卡片 ---------- */
+.fh-card {
+  min-width: 0;
+  padding: 16px 18px;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  background: var(--surface);
+}
+.fh-card-h {
+  min-height: 24px;
+  margin-bottom: 10px;
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  color: var(--text);
+  font-size: 14.5px;
+  line-height: 22px;
+}
+.fh-card-h b {
+  font-weight: 600;
+}
+.fh-card-hint {
+  font-size: 12px;
+  line-height: 18px;
+  font-weight: 400;
+  color: var(--text2);
+}
+.fh-count {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 22px;
+  min-width: 22px;
+  padding: 0 7px;
+  border-radius: 999px;
+  background: var(--sunken);
+  color: var(--text2);
+  font-size: 12px;
+  line-height: 22px;
+  font-weight: 500;
+  white-space: nowrap;
+}
+.fh-muted {
+  font-size: 12px;
+  line-height: 18px;
+  color: var(--text2);
+}
+.fh-ver {
+  margin-left: 4px;
+  font-size: 12px;
+  line-height: 18px;
+  font-weight: 400;
+  color: var(--text2);
+}
+
+/* ---------- 列表 / 行 ---------- */
+.fh-rows {
+  display: flex;
+  flex-direction: column;
+}
+.fh-row-wrap + .fh-row-wrap {
+  border-top: 1px solid var(--line);
+}
+.fh-row {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  width: calc(100% + 20px);
+  min-width: 0;
+  margin: 0 -10px;
+  padding: 11px 10px;
+  border: 0;
+  border-radius: 10px;
+  background: transparent;
+  color: var(--text);
+  font: inherit;
+  text-align: left;
+  transition: background-color 120ms ease;
+}
+.fh-row:hover {
+  background: var(--sunken);
+}
+.fh-row-btn {
+  cursor: pointer;
+}
+.fh-row-btn:focus-visible {
+  outline: 2px solid var(--ring);
+  outline-offset: -2px;
+}
+.fh-row-btn.is-on {
+  background: var(--sunken);
+}
+.fh-row-main {
+  flex: 1 1 260px;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.fh-row-title {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
+  font-size: 14px;
+  line-height: 21px;
+  font-weight: 500;
+  color: var(--text);
+  overflow-wrap: anywhere;
+}
+.fh-row-sub {
+  font-size: 12px;
+  line-height: 18px;
+  color: var(--text2);
+  overflow-wrap: anywhere;
+}
+.fh-row-meta {
+  font-size: 12px;
+  line-height: 18px;
+  color: var(--text2);
+  overflow-wrap: anywhere;
+}
+.fh-prompt {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  overflow: hidden;
+  white-space: pre-wrap;
+}
+.fh-dot {
+  flex: 0 0 8px;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--offline);
+}
+.fh-dot.on {
+  background: var(--online);
+}
+.fh-badge {
+  display: inline-flex;
+  align-items: center;
+  height: 22px;
+  padding: 0 8px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--surface);
+  color: var(--text2);
+  font-size: 11.5px;
+  line-height: 20px;
+  font-weight: 500;
+  white-space: nowrap;
+}
+.fh-badge.ok {
+  border-color: var(--online);
+  color: var(--online);
+}
+.fh-badge.live {
+  border-color: var(--text3);
+  color: var(--text);
+}
+.fh-more-row {
+  margin-top: 10px;
+  padding-top: 12px;
+  border-top: 1px solid var(--line);
+  display: flex;
+  justify-content: center;
+}
+
+/* ---------- 工作台两栏布局：左设备/模型，右会话 ---------- */
+.fh-wb-grid {
+  display: grid;
+  grid-template-columns: minmax(300px, 0.95fr) minmax(0, 1.35fr);
+  grid-template-areas:
+    "devices sessions"
+    "models sessions";
+  gap: 16px;
+  align-items: start;
+}
+.fh-wb-devices {
+  grid-area: devices;
+}
+.fh-wb-sessions {
+  grid-area: sessions;
+}
+.fh-wb-models {
+  grid-area: models;
+}
+
+/* ---------- 空态 / 提示 ---------- */
+.fh-empty {
+  padding: 22px 12px;
+  text-align: center;
+  font-size: 13px;
+  line-height: 20px;
+  color: var(--text2);
+  overflow-wrap: anywhere;
+}
+.fh-empty-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 34px 20px 38px;
+  text-align: center;
+}
+.fh-empty-icon {
+  width: 44px;
+  height: 44px;
+  margin-bottom: 2px;
+  border-radius: 14px;
+  background: var(--sunken);
+  color: var(--text2);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+.fh-empty-title {
+  font-size: 14.5px;
+  line-height: 22px;
+  font-weight: 600;
+  color: var(--text);
+}
+.fh-empty-desc {
+  max-width: 440px;
+  font-size: 12.5px;
+  line-height: 20px;
+  color: var(--text2);
+  overflow-wrap: anywhere;
+}
+.fh-empty-action {
+  margin-top: 6px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.fh-error,
+.fh-ok {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding: 10px 12px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--surface);
+  font-size: 12.5px;
+  line-height: 19px;
+  overflow-wrap: anywhere;
+}
+.fh-error {
+  color: var(--danger);
+  border-color: var(--danger);
+}
+.fh-ok {
+  color: var(--text);
+}
+.fh-ok .fh-btn,
+.fh-error .fh-btn {
+  height: 28px;
+  padding: 0 9px;
+  font-size: 12px;
+  line-height: 26px;
+}
+
+/* ---------- 行内详情 / 芯片 ---------- */
+.fh-subpanel {
+  margin: 2px 0 10px;
+  padding: 12px 14px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--bg);
+  font-size: 12.5px;
+  line-height: 20px;
+  color: var(--text2);
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  overflow-wrap: anywhere;
+}
+.fh-edit {
+  gap: 8px;
+}
+.fh-chiprow {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 2px;
+}
+.fh-json {
+  margin: 6px 0 0;
+  padding: 10px 12px;
+  max-height: 240px;
+  overflow: auto;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--surface);
+  color: var(--text2);
+  font-family: ui-monospace, SFMono-Regular, Consolas, "Liberation Mono", monospace;
+  font-size: 11.5px;
+  line-height: 17px;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+
+/* ---------- 表单 / 输入 ---------- */
+.fh-input {
+  width: 100%;
+  min-width: 0;
+  height: 36px;
+  padding: 0 11px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--bg);
+  color: var(--text);
+  font: inherit;
+  font-size: 13px;
+  outline: none;
+  transition: border-color 120ms ease, box-shadow 120ms ease, background-color 120ms ease;
+}
+.fh-input::placeholder {
+  color: var(--text3);
+}
+.fh-input:hover {
+  border-color: var(--ring);
+}
+.fh-input:focus {
+  background: var(--surface);
+  border-color: var(--text3);
+  box-shadow: 0 0 0 3px var(--ring);
+}
+.fh-select {
+  width: auto;
+}
+.fh-textarea {
+  height: auto;
+  min-height: 84px;
+  padding: 9px 11px;
+  line-height: 19px;
+  resize: vertical;
+}
+.fh-field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 0;
+  margin-bottom: 12px;
+  font-size: 12.5px;
+  line-height: 18px;
+  color: var(--text2);
+}
+.fh-field .fh-select {
+  width: 100%;
+}
+.fh-field-row {
+  display: flex;
+  align-items: flex-end;
+  flex-wrap: wrap;
+  gap: 14px;
+}
+.fh-field-row .fh-field {
+  flex: 1 1 220px;
+}
+.fh-check {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 36px;
+  margin-bottom: 12px;
+  font-size: 13px;
+  line-height: 20px;
+  color: var(--text);
+  white-space: nowrap;
+}
+.fh-check input {
+  width: 16px;
+  height: 16px;
+  margin: 0;
+  accent-color: var(--text);
+}
+.fh-form-actions {
+  display: flex;
+  justify-content: flex-end;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 4px;
+}
+
+/* ---------- 工具条 / 筛选 / 上传 ---------- */
+.fh-toolbar {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+.fh-toolbar-right {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.fh-filterbar {
+  padding: 12px 14px;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  background: var(--surface);
+}
+.fh-filterbar .fh-search {
+  flex: 2 1 260px;
+  width: auto;
+  max-width: none;
+}
+.fh-filterbar .fh-select {
+  flex: 1 1 150px;
+  width: auto;
+  max-width: none;
+}
+.fh-upload-row {
+  display: flex;
+  align-items: flex-end;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+.fh-inline-field {
+  flex: 0 1 160px;
+  min-width: 120px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-size: 12px;
+  line-height: 18px;
+  color: var(--text2);
+}
+.fh-inline-field .fh-select {
+  width: 100%;
+}
+.fh-file {
+  display: none;
+}
+
+/* ---------- 资料库会话分组 ---------- */
+.fh .fh-session-groups {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.fh .fh-session-group {
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: var(--surface);
+  overflow: hidden;
+}
+.fh .fh-session-group-h {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 9px 14px;
+  border-bottom: 1px solid var(--line);
+  background: var(--sunken);
+  font-size: 13px;
+  line-height: 20px;
+  color: var(--text);
+}
+.fh .fh-session-group-h b {
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+.fh .fh-session-group-h .fh-count {
+  background: var(--surface);
+  color: var(--text2);
+  font-size: 12px;
+}
+.fh .fh-session-group .fh-rows {
+  padding: 4px 0;
+}
+.fh .fh-session-group .fh-row {
+  width: 100%;
+  margin: 0;
+  padding: 12px 14px;
+  border-radius: 0;
+}
+.fh .fh-session-group .fh-row-wrap + .fh-row-wrap {
+  border-top-color: var(--line);
+}
+.fh-data .fh-row {
+  align-items: flex-start;
+}
+.fh-data .fh-row > .fh-actions {
+  padding-top: 1px;
+}
+
+/* ---------- 预览弹窗 ---------- */
+.fh-modal-mask {
+  position: fixed;
+  inset: 0;
+  z-index: 200;
+  padding: 24px;
+  background: rgba(17, 17, 20, 0.38);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.fh-modal {
+  width: min(860px, 100%);
+  max-height: 86vh;
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  background: var(--surface);
+  color: var(--text);
+  box-shadow: var(--shadow-sheet);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+.fh-modal-h {
+  flex: 0 0 auto;
+  padding: 14px 18px;
+  border-bottom: 1px solid var(--line);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+.fh-modal-h b {
+  min-width: 0;
+  font-size: 14.5px;
+  line-height: 22px;
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+.fh-modal-b {
+  flex: 1 1 auto;
+  min-height: 0;
+  padding: 16px 18px;
+  overflow: auto;
+}
+.fh-preview-text {
+  margin: 0;
+  padding: 12px 14px;
+  max-height: 60vh;
+  overflow: auto;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--bg);
+  color: var(--text);
+  font-family: ui-monospace, SFMono-Regular, Consolas, "Liberation Mono", monospace;
+  font-size: 12px;
+  line-height: 1.6;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+.fh-preview-img {
+  display: block;
+  max-width: 100%;
+  max-height: 60vh;
+  margin: 0 auto;
+  border-radius: 10px;
+}
+
+/* ---------- 窄窗口基础可用 ---------- */
+@media (max-width: 1180px) {
+  .fh-wb-grid {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas:
+      "sessions"
+      "devices"
+      "models";
+  }
+}
+@media (max-width: 900px) {
+  .fh-top {
+    padding: 12px 16px;
+  }
+  .fh-top-inner {
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+  .fh-top-note {
+    display: none;
+  }
+  .fh-body {
+    padding: 16px 16px 28px;
+  }
+  .fh-card {
+    padding: 14px;
+  }
+  .fh-filterbar .fh-search,
+  .fh-filterbar .fh-select {
+    flex: 1 1 100%;
+  }
+  .fh-inline-field {
+    flex: 1 1 100%;
+  }
+  .fh-upload-row .fh-btn {
+    width: 100%;
+  }
+  .fh-row {
+    align-items: flex-start;
+  }
+  .fh-actions {
+    justify-content: flex-start;
+  }
+}

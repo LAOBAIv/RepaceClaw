@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8" />
+<title>RepaceClaw UI Fixture</title>
+<style>
+  body { font-family: system-ui, sans-serif; margin: 40px; }
+  #out { margin-top: 16px; font-size: 20px; font-weight: 600; }
+</style>
+</head>
+<body>
+  <h1>ui-fixture</h1>
+  <input id="kw" placeholder="输入点什么" />
+  <button id="go">go</button>
+  <div id="out">idle</div>
+  <script>
+    document.getElementById('go').addEventListener('click', function () {
+      document.getElementById('out').textContent = 'done-' + document.getElementById('kw').value;
+    });
+  </script>
+</body>
+</html>

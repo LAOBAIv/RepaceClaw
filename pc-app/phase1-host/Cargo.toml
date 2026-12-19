@@ -1,0 +1,15 @@
+[package]
+name = "repaceclaw-phase1-host"
+version = "0.1.0"
+edition = "2021"
+publish = false
+description = "WP7 Phase1 PC host sidecar (links phase1-core; default disabled; local smoke CLI)."
+
+[[bin]]
+name = "phase1-host"
+path = "src/main.rs"
+
+[dependencies]
+repaceclaw-phase1-core = { path = "../phase1-core" }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"

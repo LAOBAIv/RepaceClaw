@@ -1,0 +1,12 @@
+{
+  "enabled": false,
+  "server_ws_url": "wss://ai.repaceclaw.com/agent-channel-v2",
+  "device_id": "",
+  "pairing_token_file": "phase1-device.token",
+  "pairing_token_env": "REPACECLAW_PHASE1_DEVICE_TOKEN",
+  "tls_extra_ca_file": null,
+  "reconnect_backoff_ms": [1000, 2000, 5000, 10000, 30000],
+  "offline_after_ms": 45000,
+  "approval_grant_required": true,
+  "pinned_root_keys": []
+}

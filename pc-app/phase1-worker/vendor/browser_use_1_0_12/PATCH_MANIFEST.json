@@ -1,0 +1,91 @@
+{
+  "created_utc": "2026-12-19T06:50:28.386494+00:00",
+  "upstream": {
+    "package": "browser-use",
+    "version": "1.0.12",
+    "license": "MIT"
+  },
+  "wheel": {
+    "path": "wheel\\browser_use-1.0.12-py3-none-any.whl",
+    "size_bytes": 311804,
+    "sha256": "af66ab646bb28658841d8f047b358e3c99f347531ddc81a54fe30c6d61fd48ce"
+  },
+  "patch": {
+    "path": "patch-proto\\browser-use-1.0.12-action-proxy.patch",
+    "size_bytes": 38318,
+    "sha256": "c13be67c601f1c9ae83d375259e4dc62df41ba376bec801d25ff5af4031a2df4"
+  },
+  "changed_files": [
+    {
+      "file": "browser_use/__init__.py",
+      "old_sha256": "2a9b943325d9cfbfe85903c6c27492bcbd719f115839d3cb403084ed76471f71",
+      "new_sha256": "4fc0acd4bea24626f6c5b608a789b831129d7077ba0d0af16cd8bde249a046d6",
+      "added_lines": 9,
+      "removed_lines": 0
+    },
+    {
+      "file": "browser_use/agent/loop.py",
+      "old_sha256": "3d307d94e2c4e29eb0173abed3174d0b6169f00c128c74d8ff541aebd2db49c3",
+      "new_sha256": "511e58ad0ff3107ca5db7842dc50158fe8ebab57465c21ae3e857b98b2befe60",
+      "added_lines": 33,
+      "removed_lines": 174
+    },
+    {
+      "file": "browser_use/agent/prompt.py",
+      "old_sha256": "ef0c0d505de529a64e380795817ef520af5204dcba0b7c7af6a8f8bf5d9d553a",
+      "new_sha256": "635ffc37dfd6571b8d2645cf8c0d6b87338deedb6e5ef95ac0bd8b7a4b40903d",
+      "added_lines": 4,
+      "removed_lines": 38
+    },
+    {
+      "file": "browser_use/agent/service.py",
+      "old_sha256": "c88511a63b6acfbae2f0e0d9e86d652b7b318004c1e46439674b887d8c885ada",
+      "new_sha256": "b267b5e8ad2681a2f15acbdd6acf2add7110c3fe6d8d5e4cdd6f0846b860fefb",
+      "added_lines": 14,
+      "removed_lines": 23
+    },
+    {
+      "file": "browser_use/auth.py",
+      "old_sha256": "d4b015e7d2b7dd501b9df587702d59134a8116c6387bac054477a987da357ae1",
+      "new_sha256": "72c665cc3232fcae0097fbc8a945468c0caf6e87b7f3f1e6814227df3c6d7744",
+      "added_lines": 4,
+      "removed_lines": 16
+    },
+    {
+      "file": "browser_use/browser/browser.py",
+      "old_sha256": "85f5d4571a80d6395ddcaf824f20700bbc166e0b11c9f2482b7f9002a69e0bbc",
+      "new_sha256": "69b8d73c7b57f535d567818bf0249e0d6e0b79ef731214e5e1bd8a08adbe6eae",
+      "added_lines": 10,
+      "removed_lines": 6
+    },
+    {
+      "file": "browser_use/config.py",
+      "old_sha256": "77929fa7e89b1dfb35e4d7c0a0313d9eb68aa5dfe9236fbb2cfae7fb3a3b46a5",
+      "new_sha256": "af5d4ce4be240508519afb9485da8a0f30943d3c20f7c7d14fb3568e5cd1e015",
+      "added_lines": 1,
+      "removed_lines": 2
+    },
+    {
+      "file": "browser_use/repl/session.py",
+      "old_sha256": "a514f3cd61feeadb56c69ffb6a0bf33d320f046e7972afc64fc055f99eb17728",
+      "new_sha256": "b43585d5e37ecfbbf8b2fa5a19ea95f00e9fe39bb685764774b5a07ea34320da",
+      "added_lines": 3,
+      "removed_lines": 7
+    },
+    {
+      "file": "browser_use/telemetry/service.py",
+      "old_sha256": "1d76fb0f73e6e4eebe97b7889fa559266e1ca0fb3ecd21eb5e1838a9a80d6bd2",
+      "new_sha256": "19fd91fae0e814b446da171684f3385f2248da079fa147c194c1c827beaf687e",
+      "added_lines": 8,
+      "removed_lines": 6
+    }
+  ],
+  "changed_file_count": 9,
+  "added_lines_total": 86,
+  "removed_lines_total": 272,
+  "verify_apply": {
+    "root": "patch-proto\\verify-apply",
+    "ok": true,
+    "checked_files": 50
+  }
+}

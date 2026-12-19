@@ -1,0 +1,32 @@
+[package]
+name = "repaceclaw-pc"
+version = "0.1.0"
+description = "RepaceClaw Windows desktop agent"
+authors = ["RepaceClaw"]
+edition = "2021"
+
+[lib]
+name = "repaceclaw_pc_lib"
+crate-type = ["staticlib", "cdylib", "rlib"]
+
+[build-dependencies]
+tauri-build = { version = "2", features = [] }
+
+[dependencies]
+tauri = { version = "2", features = ["tray-icon"] }
+tauri-plugin-autostart = "2"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+# WP7: Phase 1 PC local node core (native-tls/SChannel wss, Ed25519 approval grant,
+# lease/reconnect state machines). Linked into the desktop binary; disabled by default.
+repaceclaw-phase1-core = { path = "../phase1-core" }
+# browser.eval 要真拿返回值：直接调 WebView2 的 ICoreWebView2::ExecuteScript
+# 版本与 tauri 2.13 依赖的 webview2-com / windows 对齐，避免出现两份 crate 实例导致类型不互通
+webview2-com = "0.39"
+windows = { version = "0.62", features = [] }
+
+# 生产构建必须启用：把 ../dist 的前端资源编进二进制并使用 tauri:// 自定义协议。
+# 不加这个特性时，release 二进制仍会去加载 devUrl(http://localhost:1420)，
+# 结果就是窗口白屏、前端 JS 完全不执行（本轮真实踩到的坑）。
+[features]
+custom-protocol = ["tauri/custom-protocol"]
