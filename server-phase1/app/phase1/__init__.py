@@ -1,0 +1,1 @@
+"""Phase 1 control-plane primitives (contract-only, no execution)."""
