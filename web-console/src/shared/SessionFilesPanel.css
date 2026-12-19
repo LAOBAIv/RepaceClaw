@@ -1,0 +1,252 @@
+/* 当前会话文件管理面板：PC 右侧栏与 H5 底部弹层共用 */
+.sfp {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  height: 100%;
+  width: 100%;
+  box-sizing: border-box;
+  color: var(--text, #1f2329);
+  font-family: inherit;
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+.sfp-toolbar {
+  flex: 0 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 10px 14px 8px;
+  border-bottom: 1px solid var(--line, rgba(0, 0, 0, 0.07));
+}
+
+.sfp-count {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text, #1f2329);
+  white-space: nowrap;
+}
+
+.sfp-toolbar-actions {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex: 0 0 auto;
+}
+
+.sfp-btn {
+  appearance: none;
+  border: 1px solid rgba(0, 0, 0, 0.12);
+  background: #fff;
+  color: var(--text, #1f2329);
+  border-radius: 7px;
+  padding: 4px 9px;
+  font-size: 12px;
+  line-height: 1.5;
+  font-family: inherit;
+  cursor: pointer;
+  white-space: nowrap;
+}
+.sfp-btn:hover:not(:disabled) {
+  background: var(--hover-ghost, rgba(0, 0, 0, 0.06));
+}
+.sfp-btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+.sfp-btn.primary {
+  border-color: #2563eb;
+  background: #2563eb;
+  color: #fff;
+}
+.sfp-btn.danger {
+  color: #dc2626;
+  border-color: rgba(220, 38, 38, 0.35);
+}
+.sfp-btn.danger-solid {
+  background: #dc2626;
+  border-color: #dc2626;
+  color: #fff;
+}
+
+.sfp-msg,
+.sfp-error {
+  flex: 0 0 auto;
+  margin: 8px 14px 0;
+  padding: 7px 10px;
+  border-radius: 8px;
+  font-size: 12px;
+  word-break: break-word;
+}
+.sfp-msg {
+  background: #f0fdf4;
+  color: #15803d;
+  border: 1px solid rgba(21, 128, 61, 0.18);
+}
+.sfp-error {
+  background: #fef2f2;
+  color: #b91c1c;
+  border: 1px solid rgba(185, 28, 28, 0.18);
+}
+
+.sfp-state {
+  padding: 28px 16px;
+  text-align: center;
+  color: var(--text2, rgba(0, 0, 0, 0.5));
+  font-size: 13px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+}
+
+.sfp-list {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow-y: auto;
+  overflow-x: hidden;
+  padding: 8px 10px 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.sfp-row {
+  border: 1px solid var(--line, rgba(0, 0, 0, 0.08));
+  border-radius: 10px;
+  padding: 10px;
+  background: #fff;
+  box-sizing: border-box;
+  min-width: 0;
+}
+.sfp-row-head {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  min-width: 0;
+}
+.sfp-ico {
+  flex: 0 0 32px;
+  width: 32px;
+  height: 32px;
+  border-radius: 8px;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.sfp-ico .ce-ico,
+.sfp-ico .ce-filethumb {
+  width: 32px;
+  height: 32px;
+  border-radius: 8px;
+  object-fit: cover;
+}
+.sfp-main {
+  flex: 1 1 auto;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+.sfp-title {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text, #1f2329);
+  word-break: break-all;
+  line-height: 1.4;
+}
+.sfp-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 3px 8px;
+  color: var(--text2, rgba(0, 0, 0, 0.5));
+  font-size: 11.5px;
+  line-height: 1.45;
+  word-break: break-word;
+}
+.sfp-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 9px;
+}
+
+.sfp-rename {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+}
+.sfp-input {
+  flex: 1 1 120px;
+  min-width: 0;
+  height: 28px;
+  border: 1px solid rgba(0, 0, 0, 0.16);
+  border-radius: 7px;
+  padding: 0 8px;
+  font-size: 12.5px;
+  font-family: inherit;
+  color: var(--text, #1f2329);
+  outline: none;
+}
+.sfp-input:focus {
+  border-color: #2563eb;
+}
+
+/* PC 右侧栏承载：铺满剩余高度，仅文件列表自身滚动 */
+.rlist-files {
+  padding: 0;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+.rlist-files .sfp {
+  flex: 1 1 auto;
+  min-height: 0;
+  height: auto;
+}
+.rlist-files .rhead .rb {
+  font-size: 20px;
+  line-height: 1;
+}
+
+/* H5 底部弹层：占满宽度并允许内容区滚动 */
+.sfp-sheet {
+  max-height: 82vh;
+  display: flex;
+  flex-direction: column;
+}
+.sfp-sheet-body {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow: hidden;
+  display: flex;
+}
+.sfp-sheet-body .sfp {
+  height: auto;
+  max-height: 72vh;
+}
+.sfp-sheet-body .sfp-ico {
+  flex-basis: 40px;
+  width: 40px;
+  height: 40px;
+  border-radius: 10px;
+}
+.sfp-sheet-body .sfp-ico .ce-ico,
+.sfp-sheet-body .sfp-ico .ce-filethumb {
+  width: 40px;
+  height: 40px;
+  border-radius: 10px;
+}
+.sfp-sheet-body .sfp-row-head {
+  gap: 14px;
+}
+.sfp-sheet-body .sfp-btn {
+  min-height: 34px;
+  padding: 5px 11px;
+  font-size: 13px;
+}

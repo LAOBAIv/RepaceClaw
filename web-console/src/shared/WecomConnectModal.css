@@ -1,0 +1,628 @@
+/* 企业微信账号级插件连接弹窗：沿用现有中性色板/变量，不改配色体系；桌面居中、H5 底部弹层紧凑适配 */
+.wecom-mask {
+  position: fixed;
+  inset: 0;
+  z-index: 320;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+  background: rgba(17, 17, 20, 0.42);
+  box-sizing: border-box;
+}
+
+.wecom-modal {
+  width: min(440px, calc(100vw - 32px));
+  max-height: min(680px, calc(100vh - 32px));
+  display: flex;
+  flex-direction: column;
+  background: var(--surface, #fff);
+  color: var(--text, rgb(31, 35, 41));
+  border-radius: 18px;
+  box-shadow: 0 18px 50px rgba(17, 17, 20, 0.2);
+  overflow: hidden;
+  box-sizing: border-box;
+  font-family: inherit;
+}
+
+.wecom-head {
+  flex: 0 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 13px 14px 11px;
+  border-bottom: 1px solid rgba(0, 0, 0, 0.07);
+}
+
+.wecom-title-wrap {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+}
+
+.wecom-logo {
+  width: 30px;
+  height: 30px;
+  flex: 0 0 30px;
+  border-radius: 8px;
+  background: #eef2ff;
+  color: #4f46e5;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 15px;
+  font-weight: 700;
+}
+
+.wecom-title-text {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  line-height: 1.2;
+}
+
+.wecom-title-text b {
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--text, rgb(31, 35, 41));
+}
+
+.wecom-title-text i {
+  margin-top: 2px;
+  font-style: normal;
+  font-size: 11px;
+  color: var(--text3, rgba(0, 0, 0, 0.5));
+}
+
+.wecom-close {
+  width: 30px;
+  height: 30px;
+  flex: 0 0 30px;
+  border: 0;
+  border-radius: 8px;
+  background: transparent;
+  color: var(--text2, rgba(0, 0, 0, 0.5));
+  font-size: 22px;
+  line-height: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.wecom-close:hover {
+  background: rgba(0, 0, 0, 0.06);
+}
+
+.wecom-body {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+  padding: 12px 14px 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  box-sizing: border-box;
+}
+
+.wecom-state,
+.wecom-note {
+  font-size: 12px;
+  line-height: 17px;
+  color: var(--text3, rgba(0, 0, 0, 0.5));
+}
+
+.wecom-state {
+  padding: 16px 0;
+  text-align: center;
+}
+
+.wecom-error,
+.wecom-fail {
+  padding: 8px 10px;
+  border-radius: 10px;
+  background: #fef2f2;
+  color: #b91c1c;
+  font-size: 12px;
+  line-height: 18px;
+  word-break: break-word;
+}
+
+.wecom-notice {
+  padding: 8px 10px;
+  border-radius: 10px;
+  background: #f0fdf4;
+  color: #15803d;
+  font-size: 12px;
+  line-height: 18px;
+  word-break: break-word;
+}
+
+.wecom-status-card {
+  border: 1px solid rgba(0, 0, 0, 0.08);
+  border-radius: 12px;
+  padding: 10px 11px;
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  min-width: 0;
+}
+
+.wecom-status-main {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  min-width: 0;
+  font-size: 14px;
+}
+
+.wecom-status-main b {
+  flex: 0 0 auto;
+  font-weight: 600;
+}
+
+.wecom-status-msg {
+  flex: 1 1 auto;
+  min-width: 0;
+  font-size: 12px;
+  color: var(--text2, rgba(0, 0, 0, 0.5));
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.wecom-dot {
+  width: 8px;
+  height: 8px;
+  flex: 0 0 8px;
+  border-radius: 50%;
+  background: var(--offline, #c7c7ce);
+}
+
+.wecom-dot.on {
+  background: var(--online, #22c55e);
+}
+
+.wecom-meta {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 4px 12px;
+  font-size: 12px;
+  line-height: 18px;
+  color: var(--text2, rgba(0, 0, 0, 0.5));
+}
+
+.wecom-meta b {
+  color: var(--text, rgb(31, 35, 41));
+  font-weight: 600;
+}
+
+.wecom-ver {
+  flex: 1 1 100%;
+  min-width: 0;
+  font-size: 11px;
+  color: var(--text3, rgba(0, 0, 0, 0.5));
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.wecom-mods {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  max-height: 80px;
+  overflow-y: auto;
+}
+
+.wecom-mods span {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  height: 22px;
+  padding: 0 7px;
+  border-radius: 6px;
+  background: rgba(0, 0, 0, 0.04);
+  font-size: 11px;
+  color: var(--text2, rgba(0, 0, 0, 0.5));
+  white-space: nowrap;
+}
+
+.wecom-mods i {
+  font-style: normal;
+  color: var(--text3, rgba(0, 0, 0, 0.5));
+}
+
+.wecom-warn {
+  padding: 7px 9px;
+  border-radius: 8px;
+  background: #fff7ed;
+  color: #c2410c;
+  font-size: 12px;
+  line-height: 18px;
+}
+
+.wecom-info-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 10px 11px;
+  border: 1px solid rgba(0, 0, 0, 0.08);
+  border-radius: 12px;
+}
+
+.wecom-info-grid > div {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  min-width: 0;
+  font-size: 12px;
+  line-height: 18px;
+}
+
+.wecom-info-grid span {
+  flex: 0 0 56px;
+  color: var(--text3, rgba(0, 0, 0, 0.5));
+}
+
+.wecom-info-grid b {
+  flex: 1 1 auto;
+  min-width: 0;
+  font-weight: 500;
+  color: var(--text, rgb(31, 35, 41));
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.wecom-testres {
+  padding: 7px 10px;
+  border-radius: 9px;
+  font-size: 12px;
+  line-height: 18px;
+  word-break: break-word;
+}
+
+.wecom-testres.ok {
+  background: #f0fdf4;
+  color: #15803d;
+}
+
+.wecom-testres.fail {
+  background: #fef2f2;
+  color: #b91c1c;
+}
+
+.wecom-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.wecom-btn {
+  min-height: 38px;
+  padding: 0 14px;
+  border-radius: 10px;
+  border: 1px solid transparent;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1;
+  text-decoration: none;
+  cursor: pointer;
+  box-sizing: border-box;
+  white-space: nowrap;
+  flex: 1 1 auto;
+}
+
+.wecom-btn.block {
+  width: 100%;
+  flex: 1 1 100%;
+  min-height: 42px;
+}
+
+.wecom-btn.sm {
+  min-height: 32px;
+  padding: 0 11px;
+  font-size: 12px;
+  flex: 0 0 auto;
+}
+
+.wecom-btn.primary {
+  background: rgb(31, 35, 41);
+  color: #fff;
+}
+
+.wecom-btn.ghost {
+  background: transparent;
+  border-color: rgba(0, 0, 0, 0.14);
+  color: var(--text, rgb(31, 35, 41));
+}
+
+.wecom-btn.danger-ghost {
+  background: transparent;
+  border-color: rgba(217, 63, 63, 0.35);
+  color: var(--danger, #d93f3f);
+}
+
+.wecom-btn.danger {
+  background: var(--danger, #d93f3f);
+  color: #fff;
+}
+
+.wecom-btn:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+.wecom-confirm {
+  border: 1px solid rgba(217, 63, 63, 0.28);
+  border-radius: 10px;
+  padding: 9px 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  font-size: 12px;
+  line-height: 18px;
+  color: var(--text2, rgba(0, 0, 0, 0.5));
+}
+
+.wecom-confirm-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+}
+
+.wecom-auth {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+  min-width: 0;
+}
+
+.wecom-auth-head {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.wecom-auth-head b {
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 19px;
+}
+
+.wecom-auth-head span {
+  font-size: 11px;
+  color: var(--text3, rgba(0, 0, 0, 0.5));
+}
+
+.wecom-qr-wrap {
+  width: 176px;
+  height: 176px;
+  max-width: 100%;
+  margin: 0 auto;
+  border-radius: 12px;
+  border: 1px solid rgba(0, 0, 0, 0.08);
+  background: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  box-sizing: border-box;
+}
+
+.wecom-qr {
+  width: 168px;
+  height: 168px;
+  max-width: 100%;
+  max-height: 100%;
+  display: block;
+  object-fit: contain;
+}
+
+.wecom-qr-loading,
+.wecom-qr-fallback {
+  padding: 12px;
+  text-align: center;
+  font-size: 12px;
+  line-height: 18px;
+  color: var(--text3, rgba(0, 0, 0, 0.5));
+}
+
+.wecom-qr-fallback {
+  color: #b45309;
+}
+
+.wecom-scan-tip {
+  text-align: center;
+  font-size: 12px;
+  line-height: 18px;
+  color: var(--text2, rgba(0, 0, 0, 0.5));
+}
+
+.wecom-connect {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-width: 0;
+}
+
+.wecom-connected {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+  min-width: 0;
+}
+
+/* 插件面板里的企业微信内置行：保留单行格式，不改变普通连接器行样式 */
+.ce-row-builtin {
+  cursor: default;
+}
+
+.ce-row-builtin.sel {
+  background: rgba(0, 0, 0, 0.06);
+}
+
+.ce-builtin-main {
+  flex: 1 1 auto;
+  min-width: 0;
+  height: 100%;
+  padding: 0;
+  margin: 0;
+  border: 0;
+  background: transparent;
+  display: flex;
+  align-items: center;
+  gap: inherit;
+  text-align: left;
+  cursor: pointer;
+  color: inherit;
+  font-family: inherit;
+}
+
+.ce-row-builtin .ce-line {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+.ce-row-builtin .ce-tick {
+  flex: 0 0 auto;
+}
+
+.ce-wecom-entry-btn {
+  flex: 0 0 auto;
+  max-width: 108px;
+  height: 26px;
+  padding: 0 8px;
+  border-radius: 8px;
+  border: 1px solid rgba(0, 0, 0, 0.12);
+  background: transparent;
+  color: var(--text2, rgba(0, 0, 0, 0.5));
+  font-size: 11px;
+  line-height: 1;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  cursor: pointer;
+  font-family: inherit;
+}
+
+.ce-wecom-entry-btn.on {
+  color: #15803d;
+  border-color: rgba(21, 128, 61, 0.28);
+  background: #f0fdf4;
+}
+
+.ce-wecom-entry-btn span {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.ce-wecom-entry-btn .ce-statusdot {
+  flex: 0 0 6px;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: rgba(0, 0, 0, 0.22);
+}
+
+.ce-wecom-entry-btn.on .ce-statusdot {
+  background: var(--online, #22c55e);
+}
+
+.ctag-status {
+  flex: 0 0 auto;
+  font-size: 11px;
+  line-height: 16px;
+  padding: 0 5px;
+  border-radius: 6px;
+  background: rgba(0, 0, 0, 0.05);
+  color: var(--text3, rgba(0, 0, 0, 0.5));
+  white-space: nowrap;
+}
+
+.ctag-status.on {
+  background: #f0fdf4;
+  color: #15803d;
+}
+
+.ce-wecom-inline-note {
+  margin: 4px 12px 6px;
+  padding: 7px 9px;
+  border-radius: 9px;
+  background: #fff7ed;
+  color: #c2410c;
+  font-size: 12px;
+  line-height: 17px;
+}
+
+@media (max-width: 767px) {
+  .wecom-mask {
+    align-items: flex-end;
+    padding: 0;
+  }
+
+  .wecom-modal {
+    width: 100%;
+    max-width: none;
+    max-height: 88vh;
+    border-radius: 18px 18px 0 0;
+    padding-bottom: env(safe-area-inset-bottom, 0px);
+  }
+
+  .wecom-head {
+    padding: 11px 14px 9px;
+  }
+
+  .wecom-body {
+    padding: 10px 14px 12px;
+    gap: 8px;
+  }
+
+  .wecom-mods {
+    max-height: 54px;
+  }
+
+  .wecom-mods span {
+    height: 20px;
+    padding: 0 6px;
+    font-size: 10px;
+  }
+
+  .wecom-qr-wrap {
+    width: 164px;
+    height: 164px;
+  }
+
+  .wecom-qr {
+    width: 156px;
+    height: 156px;
+  }
+
+  .wecom-btn {
+    min-height: 38px;
+  }
+
+  .ce-row-builtin {
+    gap: 8px;
+    padding: 0 8px;
+  }
+
+  .ce-wecom-entry-btn {
+    max-width: 92px;
+    height: 24px;
+    padding: 0 6px;
+    font-size: 10px;
+  }
+}

@@ -1,0 +1,328 @@
+/* 租户前端（Web / H5）基础样式
+   设计变量与版式全部取自确认版稿件：
+   - 确认版-PC端.html（v8.6 · 2026-12-14 23:05）
+   - 确认版-移动端.html
+   两份稿件的 :root 完全一致，这里合并成一份，不再保留旧的 --accent 绿色主色。 */
+
+/* 四端统一样式 token（APP AppColors / AppDarkColors / AppRadius / AppGap / AppText 与
+   Web / H5 共用）。APP 基线文件：mobile-app/lib/theme/app_theme.dart。
+   暗色 token 与 APP AppDarkColors、Web/H5 html[data-theme="dark"] 保持同一套取值。 */
+:root {
+  /* 颜色：浅色（APP AppColors） */
+  --bg: #f5f5f7;
+  --surface: #fff;
+  --sunken: #efeff3;
+  --text: #111114;
+  --text2: #6b6b73;
+  --text3: #9a9aa3;
+  --line: #e7e7ec;
+  --ring: #d5d5dc;
+  --cardline: #d6d6e0;
+  --accent: #111114;
+  --accent-fg: #fff;
+  --online: #22c55e;
+  --offline: #c7c7ce;
+  --danger: #d93f3f;
+  /* 侧栏 / 状态语义色（APP AppColors + AppSidebarTokens） */
+  --row-selected: #fff;
+  --row-hover: #f1f1f5;
+  --icon-bg: #f1f1f5;
+  --nav-icon: #43434d;
+  --pin-icon: #7c7c86;
+  --track: #e3e3e8;
+  --event-card: #f7f7fa;
+  --event-line: #efeff3;
+  --dot: #c9c9d1;
+  --fail: #e5484d;
+  --barrier: rgba(17, 17, 20, 0.2);
+  /* 侧栏会话列表统一 token（PC Web / H5 共用，对齐 PC 桌面端 30px 紧凑行） */
+  --sidebar-row-height: 30px;
+  --sidebar-row-radius: 10px;
+  --sidebar-row-gap: 6px;
+  --sidebar-row-font-size: 12px;
+  --sidebar-row-line-height: 16px;
+  --sidebar-row-weight: 500;
+  --sidebar-row-selected-weight: 500;
+  /* 四端统一会话行 token（active-row-white v2：激活=当前选中行白底，标题统一常规字重/常规色） */
+  --sidebar-container-bg: #f7f8fa;
+  --sidebar-row-title-weight: 500;
+  --sidebar-row-title-color: #3a3a43;
+  --sidebar-row-selected-bg: #ffffff;
+  --sidebar-row-selected-bar: transparent;
+  --sidebar-row-selected-bar-width: 0px;
+  --sidebar-row-selected-shadow: none;
+  --sidebar-row-hover-bg: #f1f1f5;
+  --sidebar-group-font-size: 11px;
+  --sidebar-group-line-height: 16px;
+  --sidebar-group-weight: 500;
+  --sidebar-child-indent: 16px;
+  --sidebar-leading-size: 22px;
+  --sidebar-leading-bg: #f1f1f5;
+  --sidebar-leading-icon: 14px;
+  --sidebar-child-line: #eaecf0;
+  --sidebar-action-slot: 48px;
+  --sidebar-action-size: 22px;
+  --sidebar-action-gap: 4px;
+  --sidebar-action-radius: 7px;
+  /* 圆角（APP AppRadius） */
+  --r-card: 20px;
+  --r-sheet: 22px;
+  --r-row: 14px;
+  --r-tile: 9px;
+  --r-input: 28px;
+  --r-pill: 999px;
+  --r-nav: 10px;
+  --r-session-row: 16px;
+  --r-row-title: 12px;
+  /* 间距（APP AppGap） */
+  --gap-1: 4px;
+  --gap-2: 8px;
+  --gap-3: 12px;
+  --gap-4: 16px;
+  --gap-5: 20px;
+  --gap-6: 24px;
+  /* 字号阶梯（APP AppText，行高统一 1.4；会话行标题单独 1.3） */
+  --fs-11: 11px;
+  --fs-115: 11.5px;
+  --fs-12: 12px;
+  --fs-13: 13px;
+  --fs-135: 13.5px;
+  --fs-145: 14.5px;
+  --fs-15: 15px;
+  --fs-155: 15.5px;
+  --fs-16: 16px;
+  --fs-165: 16.5px;
+  --fs-17: 17px;
+  --fs-22: 22px;
+  --fs-26: 26px;
+  --lh-base: 1.4;
+  --lh-session-title: 1.3;
+  /* 阴影 */
+  --shadow: 0 10px 30px rgba(17, 17, 20, 0.14);
+  --shadow-row-card: 0 2px 8px rgba(0, 0, 0, 0.08);
+  --shadow-drawer: 12px 0 40px rgba(17, 17, 20, 0.18);
+  --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", "Microsoft YaHei", system-ui, sans-serif;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  -webkit-tap-highlight-color: transparent;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-sans);
+  color: var(--text);
+  -webkit-font-smoothing: antialiased;
+}
+
+button {
+  font: inherit;
+  color: inherit;
+  cursor: pointer;
+}
+
+input,
+textarea,
+select {
+  font: inherit;
+  color: inherit;
+}
+
+/* ---------- 登录（稿件没有登录页，按同一套变量与版式写） ---------- */
+
+.login-wrap {
+  min-height: 100%;
+  display: grid;
+  place-items: center;
+  padding: 32px 16px;
+  background: #e9e9ee;
+}
+
+.login-card {
+  width: 100%;
+  max-width: 392px;
+  background: var(--surface);
+  border: 1px solid #e3e4ea;
+  border-radius: 16px;
+  padding: 26px 24px 20px;
+  box-shadow: 0 16px 36px -30px rgba(17, 17, 20, 0.35);
+}
+
+.login-brand {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.brand-mark {
+  width: 22px;
+  height: 22px;
+  border-radius: 6px;
+  background: var(--text);
+}
+
+.brand-name {
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.2px;
+}
+
+.login-title {
+  margin: 16px 0 4px;
+  font-size: 19px;
+  font-weight: 600;
+  line-height: 1.4;
+}
+
+.login-sub {
+  margin: 0 0 18px;
+  color: var(--text2);
+  font-size: 13px;
+  line-height: 1.7;
+}
+
+.field {
+  display: block;
+  margin-bottom: 12px;
+}
+
+.field > span {
+  display: block;
+  margin-bottom: 6px;
+  font-size: 12px;
+  color: var(--text2);
+}
+
+.field input {
+  width: 100%;
+  padding: 9px 11px;
+  border: 1px solid var(--line);
+  border-radius: 9px;
+  background: var(--surface);
+  outline: none;
+  font-size: 14px;
+}
+
+.field input:focus {
+  border-color: var(--ring);
+  box-shadow: 0 0 0 3px rgba(17, 17, 20, 0.06);
+}
+
+.login-error {
+  margin-bottom: 12px;
+  padding: 8px 10px;
+  border-radius: 9px;
+  border: 1px solid #f3c9c9;
+  background: #fef3f2;
+  color: #b42318;
+  font-size: 12.5px;
+}
+
+.btn-primary {
+  width: 100%;
+  padding: 10px 14px;
+  border: 0;
+  border-radius: 10px;
+  background: var(--text);
+  color: #fff;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.btn-primary:disabled {
+  background: var(--offline);
+  cursor: default;
+}
+
+.login-foot {
+  margin: 14px 0 0;
+  font-size: 11.5px;
+  color: var(--text3);
+  text-align: center;
+}
+
+/* ---------- 偏好：主题 / 字号 / 密度（设置页实时生效；html[data-*] 由 shared/prefs.ts 的 applyPrefs 写入） ----------
+   说明：选择器带 html[data-*] 前缀，特异性高于组件自身规则，因此放在 base.css 也能覆盖 web.css / h5.css；
+   不改 web.css 里 body / .page / .pcapp 三段（全屏通铺基线）。 */
+
+html[data-font="small"] {
+  font-size: 12px;
+}
+html[data-font="medium"] {
+  font-size: 13px;
+}
+html[data-font="large"] {
+  font-size: 15px;
+}
+
+html[data-font="small"] .msg,
+html[data-font="small"] .sr b,
+html[data-font="small"] .acc-note,
+html[data-font="small"] .sgroup .vl {
+  font-size: 12.5px;
+}
+html[data-font="large"] .msg,
+html[data-font="large"] .sr b,
+html[data-font="large"] .acc-note,
+html[data-font="large"] .sgroup .vl {
+  font-size: 15.5px;
+}
+
+html[data-density="compact"] .sgroup .sgrow {
+  padding-top: 6px;
+  padding-bottom: 6px;
+}
+html[data-density="compact"] .sr {
+  min-height: 44px;
+}
+html[data-density="compact"] .msg {
+  margin-bottom: 10px;
+}
+
+/* 深色：只覆盖设计变量，组件结构不动（与 APP AppDarkColors 对齐） */
+html[data-theme="dark"] {
+  --bg: #14141a;
+  --surface: #1c1c24;
+  --sunken: #232330;
+  --text: #f2f2f5;
+  --text2: #b4b4bf;
+  --text3: #8b8b96;
+  --line: #2f2f3a;
+  --ring: #3a3a46;
+  --cardline: #3a3a46;
+  --accent: #f2f2f5;
+  --accent-fg: #14141a;
+  --offline: #5b5b68;
+  --danger: #e5484d;
+  --row-selected: #232330;
+  --row-hover: #2d2d38;
+  --icon-bg: #232330;
+  --nav-icon: #d6d6df;
+  --pin-icon: #a9a9b5;
+  --track: #2f2f3a;
+  --barrier: rgba(0, 0, 0, 0.4);
+  --sidebar-container-bg: #1c1c24;
+  --sidebar-row-hover-bg: #2d2d38;
+  --sidebar-row-selected-bg: #30303c;
+  --sidebar-row-selected-shadow: none;
+  --sidebar-row-title-color: #c9c9d2;
+  --sidebar-leading-bg: #2a2a32;
+  --sidebar-child-line: var(--line);
+  --shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+  --shadow-row-card: 0 0 0 1px var(--line);
+  --shadow-drawer: 12px 0 40px rgba(0, 0, 0, 0.5);
+  color-scheme: dark;
+}
+html[data-theme="dark"] body {
+  background: var(--bg);
+  color: var(--text);
+}

@@ -1,0 +1,1514 @@
+/* BU Phase 1 Web/H5 控制界面参考实现（WP1）：仅在 FeatureHub 的 deploy 视图内生效 */
+.dref {
+  --dref-ok: #15803d;
+  --dref-ok-bg: #ecfdf3;
+  --dref-warn: #b45309;
+  --dref-warn-bg: #fff7e8;
+  --dref-danger: var(--danger, #d93f3f);
+  --dref-danger-bg: #fef2f2;
+  --dref-info-bg: var(--sunken);
+  --dref-code-bg: var(--sunken);
+  max-width: 1240px;
+  margin: 0 auto;
+  padding: 2px 0 40px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  color: var(--text);
+  min-width: 0;
+}
+
+html[data-theme="dark"] .dref {
+  --dref-ok: #4ade80;
+  --dref-ok-bg: rgba(34, 197, 94, 0.12);
+  --dref-warn: #fbbf24;
+  --dref-warn-bg: rgba(245, 158, 11, 0.14);
+  --dref-danger: #f87171;
+  --dref-danger-bg: rgba(239, 68, 68, 0.14);
+}
+
+.dref *,
+.dref *::before,
+.dref *::after {
+  box-sizing: border-box;
+}
+
+.dref code {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 11px;
+  line-height: 16px;
+  padding: 1px 5px;
+  border-radius: 5px;
+  background: var(--dref-code-bg);
+  color: var(--text);
+  overflow-wrap: anywhere;
+  word-break: break-word;
+}
+
+.dref h3 {
+  margin: 0;
+  font-size: 14.5px;
+  line-height: 20px;
+  font-weight: 600;
+}
+
+.dref p {
+  margin: 0;
+}
+
+.dref-banner {
+  background: var(--surface);
+  border: 1px dashed var(--cardline);
+  border-left: 4px solid var(--dref-warn);
+  border-radius: 14px;
+  padding: 12px 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.dref-banner-top {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 7px;
+  font-size: 13px;
+  line-height: 18px;
+}
+
+.dref-banner p {
+  font-size: 12px;
+  line-height: 18px;
+  color: var(--text2);
+}
+
+.dref-pill {
+  display: inline-flex;
+  align-items: center;
+  height: 20px;
+  padding: 0 7px;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  background: var(--surface);
+  color: var(--text2);
+  font-size: 10.5px;
+  line-height: 1;
+  font-weight: 500;
+  white-space: nowrap;
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.dref-pill-mock {
+  background: var(--dref-warn-bg);
+  color: var(--dref-warn);
+  border-color: var(--dref-warn);
+  font-weight: 700;
+  letter-spacing: 0.2px;
+}
+
+.dref-pill-ghost {
+  color: var(--text3);
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+}
+
+.dref-pill-ok {
+  color: var(--dref-ok);
+  border-color: var(--dref-ok);
+  background: var(--dref-ok-bg);
+}
+
+.dref-pill-warn {
+  color: var(--dref-warn);
+  border-color: var(--dref-warn);
+  background: var(--dref-warn-bg);
+}
+
+.dref-pill-danger {
+  color: var(--dref-danger);
+  border-color: var(--dref-danger);
+  background: var(--dref-danger-bg);
+}
+
+.dref-mini-tag {
+  display: inline-flex;
+  align-items: center;
+  height: 18px;
+  padding: 0 6px;
+  border-radius: 5px;
+  background: var(--sunken);
+  color: var(--text2);
+  font-size: 10px;
+  line-height: 1;
+  white-space: nowrap;
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.dref-mini-tag.ok {
+  background: var(--dref-ok-bg);
+  color: var(--dref-ok);
+}
+
+.dref-mini-tag.warn {
+  background: var(--dref-warn-bg);
+  color: var(--dref-warn);
+}
+
+.dref-mini-tag.danger {
+  background: var(--dref-danger-bg);
+  color: var(--dref-danger);
+}
+
+/* ---------- toolbar ---------- */
+.dref-toolbar {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  padding: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+}
+
+.dref-toolbar-row {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.dref-toolbar-hint {
+  font-size: 11px;
+  line-height: 16px;
+  color: var(--text3);
+}
+
+.dref-switch {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  height: 32px;
+  padding: 0 11px 0 8px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--surface);
+  color: var(--text);
+  font-size: 12px;
+  cursor: pointer;
+}
+
+.dref-switch:hover {
+  background: var(--hover-ghost, var(--sunken));
+}
+
+.dref-switch-track {
+  width: 30px;
+  height: 18px;
+  border-radius: 999px;
+  background: var(--ring);
+  position: relative;
+  flex: 0 0 auto;
+  transition: background 0.15s ease;
+}
+
+.dref-switch-track > span {
+  position: absolute;
+  top: 2px;
+  left: 2px;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: var(--surface);
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.22);
+  transition: transform 0.15s ease;
+}
+
+.dref-switch.is-on .dref-switch-track {
+  background: var(--dref-ok);
+}
+
+.dref-switch.is-on .dref-switch-track > span {
+  transform: translateX(12px);
+}
+
+.dref-seg {
+  display: inline-flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 2px;
+  padding: 2px;
+  border-radius: 10px;
+  background: var(--sunken);
+}
+
+.dref-seg button {
+  height: 28px;
+  padding: 0 9px;
+  border: 0;
+  border-radius: 8px;
+  background: transparent;
+  color: var(--text2);
+  font-size: 11.5px;
+  cursor: pointer;
+}
+
+.dref-seg button.is-on {
+  background: var(--surface);
+  color: var(--text);
+  font-weight: 600;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.08);
+}
+
+.dref-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  min-height: 32px;
+  padding: 0 12px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--surface);
+  color: var(--text);
+  font-size: 12.5px;
+  line-height: 18px;
+  font-weight: 500;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.dref-btn:hover:not(:disabled) {
+  background: var(--sunken);
+}
+
+.dref-btn.is-on {
+  background: var(--dref-warn-bg);
+  border-color: var(--dref-warn);
+  color: var(--dref-warn);
+}
+
+.dref-btn-primary {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--accent-fg);
+}
+
+.dref-btn-primary:hover:not(:disabled) {
+  background: var(--accent);
+  opacity: 0.88;
+}
+
+.dref-btn-danger {
+  color: var(--dref-danger);
+  border-color: var(--dref-danger);
+  background: var(--surface);
+}
+
+.dref-btn-danger:hover:not(:disabled) {
+  background: var(--dref-danger-bg);
+}
+
+.dref-btn-ghost {
+  color: var(--text2);
+}
+
+.dref-btn:disabled {
+  opacity: 0.48;
+  cursor: not-allowed;
+}
+
+.dref-btn-sm {
+  min-height: 28px;
+  padding: 0 10px;
+  font-size: 11.5px;
+}
+
+.dref-btn:focus-visible,
+.dref-switch:focus-visible,
+.dref-seg button:focus-visible,
+.dref-device:focus-visible,
+.dref-task-item:focus-visible {
+  outline: 2px solid var(--ring);
+  outline-offset: 2px;
+}
+
+/* ---------- feedback ---------- */
+.dref-feedback {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.dref-alert,
+.dref-notice,
+.dref-state-box {
+  border: 1px solid var(--line);
+  border-radius: 11px;
+  padding: 10px 11px;
+  font-size: 12px;
+  line-height: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  min-width: 0;
+}
+
+.dref-alert-title {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.dref-alert small {
+  color: var(--text3);
+  font-size: 10.5px;
+  line-height: 15px;
+  overflow-wrap: anywhere;
+}
+
+.dref-alert-danger {
+  border-color: color-mix(in srgb, var(--dref-danger) 45%, var(--line));
+  background: var(--dref-danger-bg);
+}
+.dref-alert-danger .dref-alert-title strong {
+  color: var(--dref-danger);
+}
+
+.dref-alert-warn {
+  border-color: color-mix(in srgb, var(--dref-warn) 45%, var(--line));
+  background: var(--dref-warn-bg);
+}
+
+.dref-alert-ok {
+  border-color: color-mix(in srgb, var(--dref-ok) 45%, var(--line));
+  background: var(--dref-ok-bg);
+}
+
+.dref-alert-info {
+  background: var(--dref-info-bg);
+}
+
+.dref-notice {
+  background: var(--surface);
+  color: var(--text2);
+  border-style: dashed;
+}
+
+.dref-state-box {
+  background: var(--sunken);
+}
+
+.dref-tone-box-ok {
+  background: var(--dref-ok-bg);
+  border-color: color-mix(in srgb, var(--dref-ok) 35%, var(--line));
+}
+.dref-tone-box-warn {
+  background: var(--dref-warn-bg);
+  border-color: color-mix(in srgb, var(--dref-warn) 35%, var(--line));
+}
+.dref-tone-box-danger {
+  background: var(--dref-danger-bg);
+  border-color: color-mix(in srgb, var(--dref-danger) 35%, var(--line));
+}
+
+/* ---------- layout ---------- */
+.dref-layout-web {
+  display: grid;
+  grid-template-columns: 300px minmax(0, 1fr);
+  gap: 16px;
+  align-items: start;
+}
+
+.dref-sidecard {
+  position: sticky;
+  top: 0;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  padding: 14px;
+  min-width: 0;
+}
+
+.dref-main {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  min-width: 0;
+}
+
+.dref-layout-h5 {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  min-width: 0;
+}
+
+.dref-card {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  padding: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 11px;
+  min-width: 0;
+}
+
+.dref-card-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 10px;
+  min-width: 0;
+}
+
+.dref-card-head > div {
+  min-width: 0;
+}
+
+.dref-card-sub {
+  margin-top: 3px;
+  font-size: 11.5px;
+  line-height: 17px;
+  color: var(--text3);
+  overflow-wrap: anywhere;
+}
+
+.dref-title-row {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
+  min-width: 0;
+}
+
+.dref-title-row h3 {
+  overflow-wrap: anywhere;
+}
+
+.dref-section-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+
+/* ---------- task list ---------- */
+.dref-task-list {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+.dref-task-item {
+  width: 100%;
+  text-align: left;
+  border: 1px solid var(--line);
+  border-radius: 11px;
+  background: var(--surface);
+  color: var(--text);
+  padding: 9px 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  cursor: pointer;
+  min-width: 0;
+}
+
+.dref-task-item:hover {
+  background: var(--sunken);
+}
+
+.dref-task-item.is-on {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 1px var(--accent) inset;
+  background: var(--sunken);
+}
+
+.dref-task-item-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.dref-task-item-title {
+  font-size: 12.5px;
+  line-height: 18px;
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+
+.dref-task-item-meta {
+  font-size: 10.5px;
+  line-height: 15px;
+  color: var(--text3);
+  overflow-wrap: anywhere;
+}
+
+.dref-task-strip {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  padding: 10px;
+  min-width: 0;
+}
+
+.dref-task-strip-scroll {
+  display: flex;
+  gap: 8px;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  padding-bottom: 3px;
+}
+
+.dref-task-strip .dref-task-item {
+  flex: 0 0 172px;
+  width: 172px;
+}
+
+.dref-status {
+  display: inline-flex;
+  align-items: center;
+  height: 20px;
+  padding: 0 7px;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  background: var(--surface);
+  font-size: 10.5px;
+  line-height: 1;
+  font-weight: 600;
+  white-space: nowrap;
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.dref-status-lg {
+  height: 24px;
+  padding: 0 9px;
+  font-size: 11.5px;
+  flex: 0 0 auto;
+}
+
+.dref-status.dref-tone-ok {
+  color: var(--dref-ok);
+  border-color: var(--dref-ok);
+  background: var(--dref-ok-bg);
+}
+.dref-status.dref-tone-warn {
+  color: var(--dref-warn);
+  border-color: var(--dref-warn);
+  background: var(--dref-warn-bg);
+}
+.dref-status.dref-tone-danger {
+  color: var(--dref-danger);
+  border-color: var(--dref-danger);
+  background: var(--dref-danger-bg);
+}
+.dref-status.dref-tone-neutral {
+  color: var(--text2);
+  border-color: var(--line);
+  background: var(--sunken);
+}
+
+/* ---------- device selector ---------- */
+.dref-runtime-strip {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.dref-chip {
+  display: inline-flex;
+  align-items: center;
+  min-height: 22px;
+  padding: 2px 8px;
+  border-radius: 7px;
+  background: var(--sunken);
+  color: var(--text2);
+  font-size: 10.5px;
+  line-height: 15px;
+  max-width: 100%;
+  overflow-wrap: anywhere;
+}
+
+.dref-chip-ok {
+  color: var(--dref-ok);
+  background: var(--dref-ok-bg);
+}
+
+.dref-chip-warn {
+  color: var(--dref-warn);
+  background: var(--dref-warn-bg);
+}
+
+.dref-provider-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 7px;
+  padding: 8px 10px;
+  border-radius: 10px;
+  background: var(--sunken);
+  font-size: 12px;
+  line-height: 17px;
+  min-width: 0;
+}
+
+.dref-provider-row > div {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  min-width: 0;
+}
+
+.dref-provider-row b {
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+
+.dref-radio {
+  flex: 0 0 auto;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  border: 1.5px solid var(--ring);
+  background: var(--surface);
+  position: relative;
+}
+
+.dref-radio.is-on::after,
+.dref-device.is-on .dref-radio::after {
+  content: "";
+  position: absolute;
+  inset: 3px;
+  border-radius: 50%;
+  background: var(--accent);
+}
+
+.dref-device-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.dref-device-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+}
+
+.dref-device {
+  width: 100%;
+  text-align: left;
+  display: flex;
+  align-items: flex-start;
+  gap: 9px;
+  padding: 10px;
+  border: 1px solid var(--line);
+  border-radius: 11px;
+  background: var(--surface);
+  color: var(--text);
+  cursor: pointer;
+  min-width: 0;
+}
+
+.dref-device .dref-radio {
+  margin-top: 2px;
+}
+
+.dref-device:hover:not(:disabled) {
+  background: var(--sunken);
+}
+
+.dref-device.is-on {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 1px var(--accent) inset;
+}
+
+.dref-device.is-disabled,
+.dref-device:disabled {
+  cursor: not-allowed;
+  background: var(--sunken);
+  color: var(--text2);
+  border-style: dashed;
+  opacity: 1;
+}
+
+.dref-device-body {
+  flex: 1 1 auto;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.dref-device-title {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 5px;
+  font-size: 12.5px;
+  line-height: 18px;
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+
+.dref-device-meta {
+  font-size: 10.5px;
+  line-height: 15px;
+  color: var(--text3);
+  overflow-wrap: anywhere;
+}
+
+.dref-reason {
+  padding-left: 35px;
+  font-size: 10.5px;
+  line-height: 15px;
+  color: var(--dref-danger);
+  overflow-wrap: anywhere;
+}
+
+.dref-policy-note {
+  padding: 8px 10px;
+  border-radius: 9px;
+  background: var(--sunken);
+  color: var(--text2);
+  font-size: 11px;
+  line-height: 17px;
+}
+
+/* ---------- task detail ---------- */
+.dref-kv-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 7px;
+}
+
+.dref-kv-grid > div {
+  background: var(--sunken);
+  border-radius: 9px;
+  padding: 7px 8px;
+  min-width: 0;
+}
+
+.dref-kv-grid span {
+  display: block;
+  font-size: 10px;
+  line-height: 14px;
+  color: var(--text3);
+}
+
+.dref-kv-grid b {
+  display: block;
+  margin-top: 2px;
+  font-size: 11.5px;
+  line-height: 16px;
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+
+.dref-instruction {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  font-size: 12px;
+  line-height: 18px;
+}
+
+.dref-instruction > span {
+  color: var(--text3);
+  font-size: 10.5px;
+}
+
+.dref-instruction p {
+  color: var(--text);
+}
+
+.dref-note-line,
+.dref-muted {
+  font-size: 11px;
+  line-height: 17px;
+  color: var(--text3);
+}
+
+.dref-subhead {
+  font-size: 11px;
+  line-height: 16px;
+  color: var(--text3);
+  margin-bottom: 6px;
+}
+
+.dref-steps ol {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.dref-step {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  min-width: 0;
+}
+
+.dref-step-dot {
+  flex: 0 0 auto;
+  margin-top: 5px;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--text3);
+}
+
+.dref-step.dref-tone-ok .dref-step-dot {
+  background: var(--dref-ok);
+}
+.dref-step.dref-tone-warn .dref-step-dot {
+  background: var(--dref-warn);
+}
+.dref-step.dref-tone-danger .dref-step-dot {
+  background: var(--dref-danger);
+}
+
+.dref-step > div {
+  min-width: 0;
+  flex: 1 1 auto;
+}
+
+.dref-step-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 11.5px;
+  line-height: 17px;
+}
+
+.dref-step-head b {
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+
+.dref-step-head span {
+  flex: 0 0 auto;
+  font-size: 10px;
+  color: var(--text3);
+}
+
+.dref-step-detail {
+  font-size: 10.5px;
+  line-height: 15px;
+  color: var(--text2);
+  overflow-wrap: anywhere;
+}
+
+.dref-action-row,
+.dref-approval-actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding-top: 2px;
+}
+
+.dref-action-hint {
+  font-size: 10.5px;
+  line-height: 15px;
+  color: var(--text3);
+  flex: 1 1 160px;
+  min-width: 0;
+}
+
+/* ---------- approval ---------- */
+.dref-approval-top {
+  display: grid;
+  grid-template-columns: 185px minmax(0, 1fr);
+  gap: 10px;
+  align-items: stretch;
+}
+
+.dref-countdown-box {
+  background: var(--sunken);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  min-width: 0;
+}
+
+.dref-countdown-box > span {
+  font-size: 10.5px;
+  color: var(--text2);
+}
+
+.dref-countdown-box > b {
+  font-size: 26px;
+  line-height: 32px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.5px;
+}
+
+.dref-countdown-box > small {
+  font-size: 10px;
+  line-height: 15px;
+  color: var(--text3);
+  overflow-wrap: anywhere;
+}
+
+.dref-approval-summary {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  min-width: 0;
+}
+
+.dref-approval-summary > div {
+  min-width: 0;
+}
+
+.dref-approval-summary span {
+  display: block;
+  font-size: 10px;
+  line-height: 14px;
+  color: var(--text3);
+  margin-bottom: 2px;
+}
+
+.dref-approval-summary code {
+  display: inline-block;
+  max-width: 100%;
+}
+
+.dref-approval-summary p {
+  font-size: 12px;
+  line-height: 18px;
+  color: var(--text);
+  overflow-wrap: anywhere;
+}
+
+/* ---------- evidence ---------- */
+.dref-evidence-frame {
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  overflow: hidden;
+  background: var(--sunken);
+}
+
+.dref-evidence-chrome {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  padding: 7px 9px;
+  background: var(--surface);
+  border-bottom: 1px solid var(--line);
+}
+
+.dref-evidence-chrome > span {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--ring);
+  flex: 0 0 auto;
+}
+
+.dref-evidence-chrome code {
+  margin-left: 4px;
+  background: transparent;
+  padding: 0;
+  color: var(--text3);
+  font-size: 10px;
+  line-height: 14px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.dref-evidence-body {
+  padding: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.dref-evidence-line {
+  height: 7px;
+  border-radius: 999px;
+  background: var(--line);
+}
+
+.dref-evidence-line.w-70 {
+  width: 70%;
+}
+.dref-evidence-line.w-45 {
+  width: 45%;
+}
+
+.dref-evidence-box {
+  margin-top: 4px;
+  min-height: 74px;
+  border: 1px dashed var(--cardline);
+  border-radius: 10px;
+  background: var(--surface);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+  padding: 12px;
+  text-align: center;
+}
+
+.dref-evidence-box span {
+  font-size: 12.5px;
+  font-weight: 600;
+}
+
+.dref-evidence-box small {
+  font-size: 10.5px;
+  color: var(--text3);
+  overflow-wrap: anywhere;
+}
+
+.dref-empty {
+  padding: 12px;
+  border: 1px dashed var(--line);
+  border-radius: 10px;
+  font-size: 11.5px;
+  line-height: 17px;
+  color: var(--text3);
+}
+
+/* ---------- log ---------- */
+.dref-log-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  max-height: 250px;
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+.dref-log-item {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 5px 7px;
+  padding: 7px 8px;
+  border-radius: 9px;
+  background: var(--sunken);
+  font-size: 11px;
+  line-height: 16px;
+  min-width: 0;
+}
+
+.dref-log-item.is-ignored {
+  border: 1px dashed var(--dref-warn);
+  background: var(--dref-warn-bg);
+}
+
+.dref-log-item.dref-tone-danger .dref-log-type,
+.dref-log-item.dref-tone-danger .dref-log-text {
+  color: var(--dref-danger);
+}
+
+.dref-log-time {
+  flex: 0 0 auto;
+  font-size: 10px;
+  color: var(--text3);
+  font-variant-numeric: tabular-nums;
+}
+
+.dref-log-type {
+  flex: 0 0 auto;
+  font-weight: 600;
+  font-size: 10.5px;
+  color: var(--text2);
+}
+
+.dref-log-text {
+  flex: 1 1 180px;
+  min-width: 0;
+  color: var(--text2);
+  overflow-wrap: anywhere;
+}
+
+.dref-footnote {
+  font-size: 11px;
+  line-height: 17px;
+  color: var(--text3);
+  padding: 0 2px;
+}
+
+/* ---------- modal / bottom sheet ---------- */
+.dref-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 120;
+  background: rgba(17, 17, 20, 0.42);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+}
+
+.dref-modal {
+  width: min(480px, 100%);
+  max-height: calc(100dvh - 40px);
+  overflow-y: auto;
+  background: var(--surface);
+  color: var(--text);
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  padding: 18px;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.25);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  font-size: 12.5px;
+  line-height: 19px;
+}
+
+.dref-modal-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.dref-modal-head h3 {
+  font-size: 15px;
+}
+
+.dref-modal-close {
+  width: 30px;
+  height: 30px;
+  border: 1px solid var(--line);
+  border-radius: 9px;
+  background: var(--surface);
+  color: var(--text2);
+  font-size: 18px;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.dref-modal-actions {
+  display: flex;
+  justify-content: flex-end;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 4px;
+}
+
+/* ---------- H5（390×844）差异：单列、触控尺寸、横向任务 chips、底部确认 sheet ---------- */
+.dref-h5 {
+  max-width: none;
+  padding: 0 0 calc(26px + env(safe-area-inset-bottom, 0px));
+  gap: 10px;
+  overflow-x: clip;
+}
+
+.dref-h5 .dref-banner {
+  padding: 10px 11px;
+  border-radius: 12px;
+}
+
+.dref-h5 .dref-banner-top {
+  font-size: 12px;
+  line-height: 17px;
+  gap: 5px;
+}
+
+.dref-h5 .dref-banner p {
+  font-size: 11px;
+  line-height: 17px;
+}
+
+.dref-h5 .dref-toolbar {
+  padding: 9px;
+  border-radius: 12px;
+}
+
+.dref-h5 .dref-toolbar-row {
+  gap: 6px;
+}
+
+.dref-h5 .dref-switch {
+  width: 100%;
+  height: 40px;
+  justify-content: flex-start;
+  border-radius: 12px;
+  padding: 0 11px;
+  font-size: 12.5px;
+}
+
+.dref-h5 .dref-seg {
+  width: 100%;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+}
+
+.dref-h5 .dref-seg button {
+  height: 36px;
+  padding: 0 6px;
+  font-size: 11px;
+  line-height: 15px;
+}
+
+.dref-h5 .dref-btn {
+  min-height: 44px;
+  padding: 0 13px;
+  font-size: 13.5px;
+  border-radius: 12px;
+}
+
+.dref-h5 .dref-btn-sm {
+  min-height: 36px;
+  padding: 0 11px;
+  font-size: 12px;
+  border-radius: 10px;
+}
+
+.dref-h5 .dref-toolbar-row > .dref-btn {
+  flex: 1 1 calc(50% - 6px);
+}
+
+.dref-h5 .dref-toolbar-hint {
+  font-size: 10.5px;
+  line-height: 15px;
+}
+
+.dref-h5 .dref-task-strip {
+  padding: 9px;
+  border-radius: 12px;
+}
+
+.dref-h5 .dref-task-strip .dref-task-item {
+  flex: 0 0 164px;
+  width: 164px;
+  min-height: 72px;
+}
+
+.dref-h5 .dref-task-item {
+  padding: 8px 9px;
+}
+
+.dref-h5 .dref-card {
+  padding: 12px;
+  border-radius: 14px;
+  gap: 10px;
+}
+
+.dref-h5 .dref-card-head {
+  gap: 8px;
+}
+
+.dref-h5 .dref-card-head h3 {
+  font-size: 14px;
+  line-height: 19px;
+}
+
+.dref-h5 .dref-card-sub {
+  font-size: 11px;
+  line-height: 16px;
+}
+
+.dref-h5 .dref-status-lg {
+  height: 23px;
+  padding: 0 8px;
+  font-size: 10.5px;
+}
+
+.dref-h5 .dref-radio {
+  width: 20px;
+  height: 20px;
+}
+
+.dref-h5 .dref-radio.is-on::after,
+.dref-h5 .dref-device.is-on .dref-radio::after {
+  inset: 4px;
+}
+
+.dref-h5 .dref-provider-row {
+  padding: 9px 10px;
+  font-size: 12px;
+}
+
+.dref-h5 .dref-device {
+  padding: 11px 10px;
+  gap: 9px;
+  min-height: 64px;
+  border-radius: 12px;
+}
+
+.dref-h5 .dref-device-title {
+  font-size: 13px;
+  line-height: 18px;
+}
+
+.dref-h5 .dref-device-meta {
+  font-size: 10.5px;
+  line-height: 15px;
+}
+
+.dref-h5 .dref-reason {
+  padding-left: 39px;
+  font-size: 10.5px;
+  line-height: 15px;
+}
+
+.dref-h5 .dref-policy-note {
+  font-size: 11px;
+  line-height: 17px;
+  padding: 9px 10px;
+}
+
+.dref-h5 .dref-kv-grid {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 6px;
+}
+
+.dref-h5 .dref-kv-grid > div {
+  padding: 7px 8px;
+}
+
+.dref-h5 .dref-instruction {
+  font-size: 12px;
+  line-height: 18px;
+}
+
+.dref-h5 .dref-approval-top {
+  grid-template-columns: 1fr;
+  gap: 9px;
+}
+
+.dref-h5 .dref-countdown-box {
+  flex-direction: row;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 4px 10px;
+  padding: 9px 10px;
+}
+
+.dref-h5 .dref-countdown-box > span {
+  flex: 1 1 auto;
+}
+
+.dref-h5 .dref-countdown-box > b {
+  font-size: 22px;
+  line-height: 26px;
+}
+
+.dref-h5 .dref-countdown-box > small {
+  flex: 1 1 100%;
+}
+
+.dref-h5 .dref-approval-actions {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+
+.dref-h5 .dref-approval-actions .dref-action-hint {
+  grid-column: 1 / -1;
+  flex: none;
+  font-size: 10.5px;
+  line-height: 15px;
+}
+
+.dref-h5 .dref-alert,
+.dref-h5 .dref-notice,
+.dref-h5 .dref-state-box {
+  padding: 9px 10px;
+  font-size: 11.5px;
+  line-height: 17px;
+}
+
+.dref-h5 .dref-approval-summary p {
+  font-size: 11.5px;
+  line-height: 17px;
+}
+
+.dref-h5 .dref-log-list {
+  max-height: 230px;
+}
+
+.dref-h5 .dref-log-item {
+  padding: 7px 8px;
+  font-size: 10.5px;
+  line-height: 15px;
+}
+
+.dref-h5 .dref-footnote {
+  font-size: 10.5px;
+  line-height: 16px;
+  padding: 0 2px 4px;
+}
+
+.dref-h5 .dref-overlay {
+  align-items: flex-end;
+  padding: 0;
+}
+
+.dref-h5 .dref-modal,
+.dref-sheet {
+  width: 100%;
+  max-width: none;
+  max-height: 86dvh;
+  border-radius: 20px 20px 0 0;
+  border-left: 0;
+  border-right: 0;
+  border-bottom: 0;
+  padding: 18px 16px calc(18px + env(safe-area-inset-bottom, 0px));
+  box-shadow: 0 -12px 40px rgba(0, 0, 0, 0.25);
+}
+
+.dref-h5 .dref-modal-actions {
+  display: grid;
+  grid-template-columns: 1fr 1.3fr;
+  gap: 8px;
+  justify-content: stretch;
+}
+
+.dref-h5 .dref-modal-actions .dref-btn {
+  width: 100%;
+}
+
+.dref-h5 .dref-modal-close {
+  width: 36px;
+  height: 36px;
+}
+
+/* 中等宽度 Web 折叠为单列 */
+@media (max-width: 960px) {
+  .dref-layout-web {
+    grid-template-columns: 1fr;
+  }
+  .dref-sidecard {
+    position: static;
+  }
+  .dref-kv-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .dref-approval-top {
+    grid-template-columns: 1fr;
+  }
+}

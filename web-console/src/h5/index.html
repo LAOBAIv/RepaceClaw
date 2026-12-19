@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <!-- 不使用 viewport-fit=cover：Safari 26 竖屏下 viewport-fit=cover 的顶部/底部 env 安全区可能为 0，
+         页面会伸进状态栏下方把 48px 顶栏整条遮住；改为默认自动安全区，由浏览器把页面排在状态栏下方。 -->
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, maximum-scale=1.0, interactive-widget=resizes-content"
+    />
+    <meta name="theme-color" content="#FFFFFF" />
+    <link rel="icon" type="image/svg+xml" href="/h5/favicon.svg" />
+    <title>RepaceClaw</title>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="./main.tsx"></script>
+  </body>
+</html>

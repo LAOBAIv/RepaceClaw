@@ -1,0 +1,328 @@
+/* Web / H5 共用：会话产物卡片（三态：可下载 / 设备离线 / 不可用） */
+.artifacts {
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+  margin: 18px 0 6px;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: inherit;
+}
+
+.artifacts-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  min-height: 24px;
+  margin: 0 0 6px;
+}
+
+.artifacts-heading {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+}
+
+.artifacts-title {
+  font-size: 12px;
+  line-height: 18px;
+  font-weight: 500;
+  color: rgba(0, 0, 0, 0.5);
+}
+
+.artifacts-count {
+  font-size: 11px;
+  line-height: 16px;
+  color: rgba(0, 0, 0, 0.35);
+}
+
+.artifacts-refresh {
+  flex: 0 0 auto;
+  height: 24px;
+  padding: 0 8px;
+  border: 0;
+  border-radius: 8px;
+  background: transparent;
+  color: rgba(0, 0, 0, 0.5);
+  font-size: 12px;
+  line-height: 24px;
+  cursor: pointer;
+}
+
+.artifacts-refresh:hover {
+  background: rgba(0, 0, 0, 0.05);
+}
+
+.artifacts-refresh:disabled {
+  opacity: 0.55;
+  cursor: default;
+}
+
+.artifacts-note {
+  margin: 0 0 8px;
+  font-size: 11px;
+  line-height: 16px;
+  color: rgba(0, 0, 0, 0.45);
+}
+
+.artifacts-error {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0 0 8px;
+  padding: 8px 10px;
+  border-radius: 10px;
+  background: #f7f7f8;
+  color: #b42318;
+  font-size: 12px;
+  line-height: 18px;
+}
+
+.artifacts-error button {
+  border: 0;
+  background: transparent;
+  color: inherit;
+  font-size: 12px;
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+.artifact-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  width: 100%;
+  min-width: 0;
+}
+
+.artifact-card {
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+  box-sizing: border-box;
+  padding: 10px 12px;
+  border: 1px solid rgba(0, 0, 0, 0.08);
+  border-radius: 12px;
+  background: #fff;
+  color: rgb(31, 35, 41);
+}
+
+.artifact-card.is-offline,
+.artifact-card.is-unavailable {
+  background: #f5f5f6;
+  border-color: rgba(0, 0, 0, 0.06);
+  color: rgba(0, 0, 0, 0.45);
+  cursor: pointer;
+}
+
+.artifact-top {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  min-width: 0;
+}
+
+.artifact-ico {
+  flex: 0 0 30px;
+  width: 30px;
+  height: 30px;
+  border-radius: 8px;
+  background: rgba(0, 0, 0, 0.045);
+  color: rgba(0, 0, 0, 0.55);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.artifact-card.is-offline .artifact-ico,
+.artifact-card.is-unavailable .artifact-ico {
+  background: rgba(0, 0, 0, 0.04);
+  color: rgba(0, 0, 0, 0.32);
+}
+
+.artifact-info {
+  flex: 1 1 auto;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.artifact-name {
+  min-width: 0;
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: 13px;
+  line-height: 19px;
+  font-weight: 500;
+  color: rgb(31, 35, 41);
+}
+
+.artifact-card.is-offline .artifact-name,
+.artifact-card.is-unavailable .artifact-name {
+  color: rgba(0, 0, 0, 0.45);
+}
+
+.artifact-meta {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 4px;
+  min-width: 0;
+  font-size: 12px;
+  line-height: 17px;
+  color: rgba(0, 0, 0, 0.5);
+}
+
+.artifact-card.is-offline .artifact-meta,
+.artifact-card.is-unavailable .artifact-meta {
+  color: rgba(0, 0, 0, 0.38);
+}
+
+.artifact-source,
+.artifact-size {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.artifact-sep {
+  opacity: 0.6;
+}
+
+.artifact-status-row {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 8px;
+  min-width: 0;
+}
+
+.artifact-badge {
+  flex: 0 0 auto;
+  display: inline-flex;
+  align-items: center;
+  height: 20px;
+  padding: 0 7px;
+  border-radius: 6px;
+  background: rgba(0, 0, 0, 0.055);
+  color: rgba(0, 0, 0, 0.7);
+  font-size: 11px;
+  line-height: 20px;
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+.artifact-card.is-downloadable:not(.is-cloud) .artifact-badge {
+  background: rgba(0, 0, 0, 0.85);
+  color: #fff;
+}
+
+.artifact-card.is-offline .artifact-badge,
+.artifact-card.is-unavailable .artifact-badge {
+  background: rgba(0, 0, 0, 0.08);
+  color: rgba(0, 0, 0, 0.45);
+}
+
+.artifact-state-detail {
+  min-width: 0;
+  font-size: 12px;
+  line-height: 18px;
+  color: rgba(0, 0, 0, 0.55);
+  overflow-wrap: anywhere;
+}
+
+.artifact-card.is-offline .artifact-state-detail,
+.artifact-card.is-unavailable .artifact-state-detail {
+  color: rgba(0, 0, 0, 0.42);
+}
+
+.artifact-actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 9px;
+  min-width: 0;
+}
+
+.artifact-btn {
+  height: 26px;
+  padding: 0 10px;
+  border: 1px solid rgba(0, 0, 0, 0.12);
+  border-radius: 8px;
+  background: #fff;
+  color: rgba(0, 0, 0, 0.78);
+  font-size: 12px;
+  line-height: 24px;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.artifact-btn:hover {
+  background: rgba(0, 0, 0, 0.04);
+}
+
+.artifact-btn.is-upload {
+  border-color: rgba(0, 0, 0, 0.16);
+}
+
+.artifact-card.is-offline .artifact-btn,
+.artifact-card.is-unavailable .artifact-btn {
+  background: #f5f5f6;
+  border-color: rgba(0, 0, 0, 0.08);
+  color: rgba(0, 0, 0, 0.35);
+}
+
+.artifact-card.is-offline .artifact-btn:hover,
+.artifact-card.is-unavailable .artifact-btn:hover {
+  background: #eeeeef;
+}
+
+.artifact-cloud-tag {
+  display: inline-flex;
+  align-items: center;
+  min-width: 0;
+  height: 24px;
+  padding: 0 8px;
+  border-radius: 7px;
+  background: rgba(0, 0, 0, 0.055);
+  color: rgba(0, 0, 0, 0.62);
+  font-size: 11px;
+  line-height: 24px;
+  overflow-wrap: anywhere;
+}
+
+.artifact-notice {
+  margin-top: 8px;
+  padding: 7px 9px;
+  border-radius: 8px;
+  background: rgba(0, 0, 0, 0.04);
+  color: rgba(0, 0, 0, 0.62);
+  font-size: 12px;
+  line-height: 18px;
+  overflow-wrap: anywhere;
+}
+
+.artifact-notice.is-error {
+  color: #b42318;
+}
+
+.artifact-notice.is-ok {
+  color: rgba(0, 0, 0, 0.72);
+}
+
+/* 手机窄屏：卡片内边距与按钮触控高度略增，几何仍保持稳定 */
+@media (max-width: 480px) {
+  .artifact-card {
+    padding: 10px;
+  }
+  .artifact-btn {
+    height: 30px;
+    line-height: 28px;
+  }
+}
